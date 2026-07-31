@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bé Học Vui — Worksheet miễn phí cho trẻ em</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ Design tokens ============ */
+  :root{
+    --paper:#FFFDF6; --paper-line:#EBE6D6; --ink:#2B2D42; --ink-soft:#6B6E8A;
+    --brand:#4D6BFE;
+    --crayon-red:#FF6B6B; --crayon-yellow:#FFC93C; --crayon-green:#52C48B;
+    --crayon-blue:#4D96FF; --crayon-purple:#9B72CF; --crayon-orange:#FF8C42;
+    --radius:18px; --shadow:0 6px 0 rgba(43,45,66,.10); --shadow-lift:0 10px 24px rgba(43,45,66,.14);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Nunito',system-ui,sans-serif; color:var(--ink);
+    background:linear-gradient(var(--paper-line) 1px,transparent 1px) 0 0/100% 34px, var(--paper); line-height:1.55; }
+  h1,h2,h3,h4{ font-family:'Fredoka',system-ui,sans-serif; font-weight:600; margin:0; line-height:1.15; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ width:min(1120px,92vw); margin-inline:auto; }
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ outline:3px solid var(--brand); outline-offset:2px; border-radius:8px; }
+  .hidden{ display:none !important; }
+
+  /* ============ Buttons ============ */
+  .btn{ font-family:'Fredoka'; font-weight:600; font-size:15px; border:0; cursor:pointer;
+    border-radius:999px; padding:10px 18px; background:var(--brand); color:#fff; box-shadow:var(--shadow); transition:transform .12s ease; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+  .btn.sm{ padding:8px 14px; font-size:14px; }
+  .btn.ghost{ background:#fff; color:var(--ink); border:2px solid var(--paper-line); box-shadow:none; }
+  .btn.danger{ background:var(--crayon-red); }
+
+  /* ============ Header ============ */
+  .site-header{ position:sticky; top:0; z-index:50; background:rgba(255,253,246,.92);
+    backdrop-filter:blur(8px); border-bottom:2px dashed var(--paper-line); }
+  .nav{ display:flex; align-items:center; gap:24px; padding:16px 0; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Fredoka'; font-weight:700; font-size:22px; color:var(--ink); }
+  .logo .mark{ width:38px; height:38px; border-radius:12px; background:var(--crayon-yellow);
+    display:grid; place-items:center; font-size:22px; box-shadow:var(--shadow); transform:rotate(-6deg); }
+  .nav-links{ display:flex; gap:22px; margin-left:8px; }
+  .nav-links a{ font-weight:700; color:var(--ink-soft); padding:6px 2px; border-bottom:3px solid transparent; }
+  .nav-links a:hover{ color:var(--ink); border-bottom-color:var(--crayon-yellow); }
+  .nav-search{ margin-left:auto; display:flex; align-items:center; gap:8px; background:#fff;
+    border:2px solid var(--paper-line); border-radius:999px; padding:6px 8px 6px 16px; }
+  .nav-search input{ border:0; outline:0; font:inherit; width:160px; background:transparent; }
+  .menu-toggle{ display:none; }
+
+  /* ============ Hero ============ */
+  .hero{ padding:56px 0 40px; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+  .eyebrow{ display:inline-block; font-family:'Fredoka'; font-weight:600; color:var(--crayon-purple);
+    background:#F2ECFB; padding:6px 14px; border-radius:999px; font-size:14px; margin-bottom:14px; }
+  .hero h1{ font-size:clamp(32px,5vw,52px); }
+  .hero h1 .hl{ color:var(--brand); position:relative; }
+  .hero h1 .hl::after{ content:""; position:absolute; left:0; right:0; bottom:4px; height:10px;
+    background:var(--crayon-yellow); z-index:-1; border-radius:6px; }
+  .hero p{ font-size:18px; color:var(--ink-soft); max-width:44ch; margin:16px 0 26px; }
+  .search-big{ display:flex; gap:10px; background:#fff; border:2px solid var(--paper-line);
+    border-radius:999px; padding:8px 8px 8px 20px; box-shadow:var(--shadow); max-width:460px; }
+  .search-big input{ flex:1; border:0; outline:0; font:inherit; font-size:16px; background:transparent; }
+  .hero-stats{ display:flex; gap:28px; margin-top:26px; }
+  .hero-stats b{ font-family:'Fredoka'; font-size:24px; display:block; }
+  .hero-stats span{ font-size:14px; color:var(--ink-soft); }
+
+  /* ============ Empty placeholder ============ */
+  .empty{ border:2px dashed #C9C3B0; border-radius:var(--radius);
+    background:repeating-linear-gradient(45deg,#fff,#fff 12px,#FBF8EE 12px,#FBF8EE 24px);
+    display:grid; place-items:center; text-align:center; color:var(--ink-soft); gap:6px; padding:20px; }
+  .empty .ico{ font-size:30px; opacity:.7; }
+  .empty small{ font-weight:700; font-size:13px; }
+  .empty .hint{ font-size:12px; color:#A7A48F; }
+  .hero-art{ aspect-ratio:4/3; }
+
+  /* ============ Sections ============ */
+  section{ padding:48px 0; }
+  .sec-head{ display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:26px; }
+  .sec-head h2{ font-size:clamp(24px,3.5vw,34px); }
+  .sec-head p{ margin:6px 0 0; color:var(--ink-soft); }
+  .see-all{ font-family:'Fredoka'; font-weight:600; color:var(--brand); white-space:nowrap; }
+  .see-all:hover{ text-decoration:underline; }
+
+  /* ============ Categories ============ */
+  .cat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .cat{ background:#fff; border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); cursor:pointer;
+    border:2px solid var(--paper-line); display:flex; gap:16px; align-items:center; transition:transform .12s ease, box-shadow .12s ease; }
+  .cat:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lift); }
+  .cat .cat-ico{ width:64px; height:64px; flex:none; border-radius:16px; display:grid; place-items:center;
+    border:2px dashed rgba(255,255,255,.6); color:#fff; font-family:'Fredoka'; font-weight:600; font-size:11px; text-align:center; padding:6px; }
+  .cat h3{ font-size:19px; } .cat span{ font-size:13px; color:var(--ink-soft); }
+  .c-red .cat-ico{ background:var(--crayon-red); } .c-blue .cat-ico{ background:var(--crayon-blue); }
+  .c-green .cat-ico{ background:var(--crayon-green); } .c-yellow .cat-ico{ background:var(--crayon-yellow); }
+  .c-purple .cat-ico{ background:var(--crayon-purple); } .c-orange .cat-ico{ background:var(--crayon-orange); }
+
+  /* ============ Grades ============ */
+  .grades{ display:flex; flex-wrap:wrap; gap:12px; }
+  .grade-pill{ font-family:'Fredoka'; font-weight:600; font-size:15px; background:#fff;
+    border:2px solid var(--paper-line); border-radius:999px; padding:10px 20px; cursor:pointer; transition:all .12s ease; }
+  .grade-pill:hover{ border-color:var(--brand); color:var(--brand); transform:translateY(-2px); }
+  .grade-pill[aria-pressed="true"]{ background:var(--brand); color:#fff; border-color:var(--brand); }
+
+  /* ============ Worksheet grid ============ */
+  .ws-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .ws-card{ background:#fff; border-radius:var(--radius); overflow:hidden; border:2px solid var(--paper-line);
+    box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .12s ease, box-shadow .12s ease; }
+  .ws-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lift); }
+  .ws-thumb{ aspect-ratio:3/4; border:0; border-bottom:2px dashed var(--paper-line); }
+  img.ws-thumb{ object-fit:cover; background:#faf7ee; }
+  .ws-body{ padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .ws-tag{ font-size:12px; font-weight:800; color:var(--crayon-purple); text-transform:uppercase; letter-spacing:.04em; }
+  .ws-body h3{ font-size:16px; }
+  .ws-foot{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .ws-foot .free{ font-family:'Fredoka'; font-weight:600; font-size:13px; color:var(--crayon-green); }
+
+  /* ============ CTA ============ */
+  .cta{ background:var(--brand); color:#fff; border-radius:24px; padding:44px; text-align:center; margin:12px 0; }
+  .cta h2{ font-size:clamp(24px,3.5vw,32px); }
+  .cta p{ opacity:.9; max-width:46ch; margin:12px auto 22px; }
+  .cta .btn{ background:#fff; color:var(--brand); }
+
+  /* ============ Footer ============ */
+  .site-footer{ border-top:2px dashed var(--paper-line); padding:40px 0 30px; margin-top:24px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:28px; }
+  .foot-grid h4{ font-size:15px; margin:0 0 12px; }
+  .foot-grid a{ display:block; color:var(--ink-soft); font-size:14px; padding:4px 0; cursor:pointer; }
+  .foot-grid a:hover{ color:var(--ink); }
+  .foot-bottom{ margin-top:28px; padding-top:18px; border-top:2px dashed var(--paper-line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--ink-soft); font-size:13px; }
+
+  /* ============ Admin overlay ============ */
+  .admin-overlay{ position:fixed; inset:0; z-index:100; background:linear-gradient(var(--paper-line) 1px,transparent 1px) 0 0/100% 34px, var(--paper); overflow-y:auto; }
+  .admin-wrap{ width:min(960px,92vw); margin-inline:auto; }
+  .card{ background:#fff; border:2px solid var(--paper-line); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px; }
+
+  .login-screen{ min-height:100vh; display:grid; place-items:center; padding:24px; }
+  .login-box{ width:min(400px,100%); text-align:center; }
+  .login-box .mark{ width:56px; height:56px; border-radius:16px; background:var(--crayon-yellow);
+    display:grid; place-items:center; font-size:30px; margin:0 auto 14px; box-shadow:var(--shadow); transform:rotate(-6deg); }
+  .login-box h1{ font-size:24px; } .login-box p{ color:var(--ink-soft); font-size:14px; margin:6px 0 22px; }
+  .login-box .row{ display:flex; gap:10px; } .login-box .row input{ flex:1; }
+  .err{ color:var(--crayon-red); font-weight:700; font-size:14px; min-height:20px; margin-top:12px; }
+  .login-links{ margin-top:18px; font-size:13px; }
+  .login-links a{ color:var(--brand); cursor:pointer; font-weight:700; }
+
+  .topbar{ background:rgba(255,253,246,.92); backdrop-filter:blur(8px); border-bottom:2px dashed var(--paper-line); position:sticky; top:0; z-index:20; }
+  .topbar .inner{ display:flex; align-items:center; gap:12px; padding:16px 0; }
+  .topbar .spacer{ margin-left:auto; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .sec-title{ font-size:20px; margin-bottom:4px; }
+  .sec-sub{ color:var(--ink-soft); font-size:14px; margin:0 0 18px; }
+  .a-block{ margin:24px 0; }
+
+  input.f,select.f{ width:100%; font:inherit; padding:11px 14px; border:2px solid var(--paper-line); border-radius:12px; background:#fff; outline:0; }
+  label.field{ display:block; margin-bottom:14px; }
+  label.field > span{ display:block; font-family:'Fredoka'; font-weight:600; font-size:14px; margin-bottom:6px; }
+
+  .filepick{ border:2px dashed #C9C3B0; border-radius:12px; padding:16px; text-align:center; cursor:pointer;
+    background:repeating-linear-gradient(45deg,#fff,#fff 12px,#FBF8EE 12px,#FBF8EE 24px); display:block; }
+  .filepick:hover{ border-color:var(--brand); }
+  .filepick .ico{ font-size:26px; display:block; }
+  .filepick small{ display:block; font-weight:700; margin-top:4px; }
+  .picked{ color:var(--crayon-green); font-weight:800; }
+  .preview{ margin-top:10px; border-radius:12px; overflow:hidden; border:2px solid var(--paper-line); }
+  .preview img{ width:100%; display:block; max-height:180px; object-fit:contain; background:#faf7ee; }
+
+  .empty-list{ text-align:center; color:var(--ink-soft); padding:30px 10px; border:2px dashed var(--paper-line); border-radius:12px; }
+  .adm-group{ margin-bottom:18px; }
+  .adm-group-title{ font-size:14px; color:var(--brand); text-transform:uppercase; letter-spacing:.04em; margin:0 0 8px; padding-bottom:6px; border-bottom:2px dashed var(--paper-line); }
+  .adm-item{ display:flex; gap:12px; align-items:center; padding:12px; border:2px solid var(--paper-line); border-radius:14px; margin-bottom:10px; background:#fff; }
+  .adm-item .thumb{ width:52px; height:66px; flex:none; border-radius:8px; object-fit:cover; background:#faf7ee; border:1px solid var(--paper-line); display:grid; place-items:center; font-size:20px; }
+  .adm-item .meta{ flex:1; min-width:0; }
+  .adm-item .meta b{ font-family:'Fredoka'; font-size:15px; display:block; }
+  .adm-item .meta span{ font-size:13px; color:var(--ink-soft); }
+  .adm-item .badges span{ display:inline-block; font-size:11px; font-weight:800; background:#F2ECFB; color:#7C5BBF; padding:2px 8px; border-radius:999px; margin-right:5px; }
+  .toolbar{ display:flex; gap:10px; flex-wrap:wrap; }
+  .note{ font-size:13px; color:var(--ink-soft); background:#FFF9E8; border:2px solid #F5E4A8; border-radius:12px; padding:12px 14px; margin-top:14px; }
+
+  /* ============ Responsive ============ */
+  @media (max-width:900px){
+    .hero{ grid-template-columns:1fr; } .hero-art{ order:-1; max-width:420px; }
+    .cat-grid{ grid-template-columns:repeat(2,1fr); } .ws-grid{ grid-template-columns:repeat(2,1fr); }
+    .foot-grid{ grid-template-columns:1fr 1fr; } .nav-links,.nav-search{ display:none; }
+    .menu-toggle{ display:inline-flex; margin-left:auto; } .grid2{ grid-template-columns:1fr; }
+  }
+  @media (max-width:520px){ .cat-grid,.ws-grid{ grid-template-columns:1fr; } .hero-stats{ gap:18px; } }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<!-- ================= SITE CÔNG KHAI ================= -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">🎒</span> Bé Học Vui</a>
+    <nav class="nav-links">
+      <a href="#danhmuc">Danh mục</a>
+      <a href="#caplop">Cấp lớp</a>
+      <a href="#worksheet">Worksheet</a>
+      <a href="#gioithieu">Giới thiệu</a>
+    </nav>
+    <label class="nav-search">🔎 <input type="search" placeholder="Tìm worksheet..." aria-label="Tìm worksheet"></label>
+    <button class="btn menu-toggle" aria-label="Mở menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow">Giới thiệu</span>
+      <h1>Xin chào, mình là <span class="hl">cô Chi</span> 👋</h1>
+      <p>Mình là giáo viên mầm non với hơn 8 năm đồng hành cùng các bé. Trang này là nơi mình chia sẻ những worksheet tự tay thiết kế — từ tập đếm, làm quen chữ cái đến tô màu — để bố mẹ và thầy cô có thêm tài liệu vui khi dạy con. Tất cả đều miễn phí, tải về in ngay!</p>
+      <div class="hero-stats">
+        <div><b id="statCount">0</b><span>Worksheet</span></div>
+        <div><b>6</b><span>Môn học</span></div>
+        <div><b>7</b><span>Cấp lớp</span></div>
+      </div>
+    </div>
+    <!-- Ảnh giới thiệu: tải lên trong trang Quản trị (mục "Ảnh giới thiệu") -->
+    <div id="heroArt"></div>
+  </section>
+
+  <section class="wrap" id="danhmuc">
+    <div class="sec-head">
+      <div><h2>Chọn theo môn học</h2><p>Sáu nhóm chủ đề quen thuộc cho bé.</p></div>
+      <a class="see-all" href="#worksheet">Xem tất cả →</a>
+    </div>
+    <div class="cat-grid">
+      <a class="cat c-red" data-tag="Toán"><span class="cat-ico"><span>+ Ảnh</span></span><div><h3>Toán học</h3><span>Đếm số, cộng trừ, hình khối</span></div></a>
+      <a class="cat c-blue" data-tag="Tiếng Anh"><span class="cat-ico"><span>+ Ảnh</span></span><div><h3>Tiếng Anh</h3><span>Bảng chữ cái, từ vựng</span></div></a>
+      <a class="cat c-green" data-tag="Khoa học"><span class="cat-ico"><span>+ Ảnh</span></span><div><h3>Khoa học</h3><span>Thiên nhiên, động vật</span></div></a>
+      <a class="cat c-yellow" data-tag="Tô màu"><span class="cat-ico"><span>+ Ảnh</span></span><div><h3>Tô màu</h3><span>Tranh tô sáng tạo</span></div></a>
+      <a class="cat c-purple" data-tag="Tập viết"><span class="cat-ico"><span>+ Ảnh</span></span><div><h3>Tập viết</h3><span>Luyện nét, chữ cái</span></div></a>
+      <a class="cat c-orange" data-tag="Trò chơi"><span class="cat-ico"><span>+ Ảnh</span></span><div><h3>Trò chơi</h3><span>Mê cung, tìm điểm khác</span></div></a>
+    </div>
+  </section>
+
+  <section class="wrap" id="caplop">
+    <div class="sec-head"><div><h2>Chọn theo cấp lớp</h2><p>Lọc nhanh worksheet đúng độ tuổi của bé.</p></div></div>
+    <div class="grades" role="group" aria-label="Chọn cấp lớp">
+      <button class="grade-pill" aria-pressed="true">Mầm non</button>
+      <button class="grade-pill" aria-pressed="false">Mẫu giáo</button>
+      <button class="grade-pill" aria-pressed="false">Lớp 1</button>
+      <button class="grade-pill" aria-pressed="false">Lớp 2</button>
+      <button class="grade-pill" aria-pressed="false">Lớp 3</button>
+      <button class="grade-pill" aria-pressed="false">Lớp 4</button>
+      <button class="grade-pill" aria-pressed="false">Lớp 5</button>
+    </div>
+  </section>
+
+  <section class="wrap" id="worksheet">
+    <div class="sec-head"><div><h2 id="wsTitle">Worksheet · Mầm non</h2><p id="wsSub">Đang xem bài tập của lớp Mầm non.</p></div></div>
+    <div class="ws-grid" id="wsGrid"></div>
+  </section>
+
+  <section class="wrap"><div class="cta" id="gioithieu">
+    <h2>Học mà chơi, chơi mà học 🎨</h2>
+    <p>Toàn bộ worksheet đều miễn phí, in được tại nhà. Tải về, in ra và cùng bé khám phá mỗi ngày.</p>
+    <button class="btn">Bắt đầu ngay</button>
+  </div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:10px"><span class="mark">🎒</span> Bé Học Vui</a>
+        <p style="color:var(--ink-soft); font-size:14px; margin:8px 0 0;">Kho worksheet in sẵn miễn phí cho trẻ em Việt Nam.</p>
+      </div>
+      <div><h4>Môn học</h4><a href="#danhmuc">Toán học</a><a href="#danhmuc">Tiếng Anh</a><a href="#danhmuc">Tô màu</a></div>
+      <div><h4>Cấp lớp</h4><a href="#caplop">Mầm non</a><a href="#caplop">Lớp 1 – 3</a><a href="#caplop">Lớp 4 – 5</a></div>
+      <div><h4>Về chúng tôi</h4><a href="#">Giới thiệu</a><a href="#">Liên hệ</a><a id="adminLink">Quản trị</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Bé Học Vui. Miễn phí cho mục đích cá nhân &amp; giáo dục.</span>
+      <span>Làm bằng ❤️ cho các bé</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= ADMIN (cùng file) ================= -->
+<div class="admin-overlay hidden" id="adminOverlay">
+
+  <!-- Đăng nhập -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box card">
+      <div class="mark">🔐</div>
+      <h1>Trang quản trị</h1>
+      <p>Nhập mật khẩu để thêm worksheet.</p>
+      <div class="row">
+        <input type="password" class="f" id="pwInput" placeholder="Mật khẩu admin" aria-label="Mật khẩu">
+        <button class="btn" id="loginBtn">Vào</button>
+      </div>
+      <div class="err" id="loginErr" role="alert"></div>
+      <div class="login-links"><a id="backToSite1">← Quay lại trang chính</a></div>
+    </div>
+  </div>
+
+  <!-- Bảng điều khiển -->
+  <div id="dashboard" class="hidden">
+    <div class="topbar"><div class="admin-wrap inner">
+      <a class="logo" id="backToSite2"><span class="mark">🎒</span> Bé Học Vui · Quản trị</a>
+      <div class="spacer"></div>
+      <button class="btn ghost sm" id="logoutBtn">Đăng xuất</button>
+    </div></div>
+
+    <div class="admin-wrap">
+      <section class="a-block grid2" style="margin-top:24px;">
+        <div class="card">
+          <h2 class="sec-title">Thêm worksheet mới</h2>
+          <p class="sec-sub">Điền thông tin, chọn ảnh preview và file PDF.</p>
+          <label class="field"><span>Tiêu đề</span><input type="text" class="f" id="fTitle" placeholder="VD: Tập đếm số 1 – 10"></label>
+          <label class="field"><span>Môn học</span>
+            <select class="f" id="fTag"><option>Toán</option><option>Tiếng Anh</option><option>Khoa học</option><option>Tô màu</option><option>Tập viết</option><option>Trò chơi</option></select></label>
+          <label class="field"><span>Cấp lớp</span>
+            <select class="f" id="fGrade"><option>Mầm non</option><option>Mẫu giáo</option><option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option></select></label>
+          <label class="field"><span>Ảnh preview (jpg/png)</span>
+            <label class="filepick" for="fImg"><span class="ico">🖼️</span><small id="imgLabel">Bấm để chọn ảnh</small></label>
+            <input type="file" id="fImg" accept="image/*" class="hidden">
+            <div class="preview hidden" id="imgPreview"><img id="imgPreviewEl" alt="Xem trước ảnh"></div></label>
+          <label class="field"><span>File PDF</span>
+            <label class="filepick" for="fPdf"><span class="ico">📄</span><small id="pdfLabel">Bấm để chọn PDF</small></label>
+            <input type="file" id="fPdf" accept="application/pdf" class="hidden"></label>
+          <button class="btn" id="addBtn" style="width:100%; margin-top:6px;">＋ Thêm worksheet</button>
+          <div class="note">Ảnh/PDF nhúng base64 nên chạy offline. File lớn làm dữ liệu nặng — nên nén ảnh &lt; 300KB.</div>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title">Worksheet đã có (<span id="admCount">0</span>)</h2>
+          <p class="sec-sub">Sửa danh sách hiển thị trên trang chính.</p>
+          <div id="admList"></div>
+          <div class="toolbar" style="margin-top:16px;">
+            <button class="btn ghost sm" id="exportBtn">⬇ Sao lưu (.json)</button>
+            <button class="btn ghost sm" id="importBtn">⬆ Khôi phục</button>
+            <input type="file" id="importFile" accept="application/json" class="hidden">
+            <button class="btn danger sm" id="resetBtn">↺ Về mặc định</button>
+          </div>
+          <div class="note">Dữ liệu lưu trong trình duyệt này. Dùng <b>Sao lưu</b> để giữ bản dự phòng hoặc chuyển máy khác.</div>
+        </div>
+      </section>
+
+      <section class="a-block card">
+        <h2 class="sec-title">Ảnh giới thiệu (trang chủ)</h2>
+        <p class="sec-sub">Ảnh này hiện ở phần giới thiệu cá nhân đầu trang.</p>
+        <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:start;">
+          <div style="flex:1; min-width:220px;">
+            <label class="filepick" for="fHero"><span class="ico">🖼️</span><small id="heroLabel">Bấm để chọn ảnh giới thiệu</small></label>
+            <input type="file" id="fHero" accept="image/*" class="hidden">
+            <div class="toolbar" style="margin-top:12px;">
+              <button class="btn sm" id="saveHeroBtn" disabled>Lưu ảnh</button>
+              <button class="btn danger sm" id="removeHeroBtn">Gỡ ảnh</button>
+            </div>
+          </div>
+          <div class="preview" style="flex:1; min-width:220px; margin:0;"><img id="heroPreviewEl" alt="Ảnh giới thiệu hiện tại" style="max-height:220px;"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   CẤU HÌNH — mật khẩu để nguyên dạng chữ (không mã hoá) cho đơn giản.
+   ĐỔI MẬT KHẨU: sửa dòng ngay dưới đây.
+   Lưu ý: ai xem mã nguồn trang cũng thấy mật khẩu này — chỉ dùng để chặn
+   thao tác nhầm, không phải bảo mật thật.
+   ======================================================================= */
+const ADMIN_PASSWORD = "behocvui2026";
+
+const STORAGE_KEY = "beHocVui_worksheets";
+const SETTINGS_KEY = "beHocVui_settings";
+// chế độ lọc trang chính: theo "grade" (cấp lớp) hoặc "subject" (môn học)
+let filterMode = "grade";
+let filterValue = "Mầm non";
+
+/* ---- dữ liệu mặc định (hiện khi chưa thêm gì) ---- */
+const SEED = [
+  { tag:"Toán",      title:"Tập đếm số 1 – 10",      grade:"Mầm non" },
+  { tag:"Tiếng Anh", title:"Bảng chữ cái ABC",        grade:"Mẫu giáo" },
+  { tag:"Tô màu",    title:"Tô màu con vật",          grade:"Mầm non" },
+  { tag:"Tập viết",  title:"Luyện nét cơ bản",        grade:"Mẫu giáo" },
+  { tag:"Toán",      title:"Cộng trong phạm vi 20",   grade:"Lớp 1" },
+  { tag:"Trò chơi",  title:"Mê cung tìm đường",       grade:"Lớp 1" },
+  { tag:"Khoa học",  title:"Các mùa trong năm",       grade:"Lớp 2" },
+  { tag:"Tiếng Anh", title:"Từ vựng gia đình",        grade:"Lớp 2" },
+].map((w,i) => ({ id:"seed"+i, image:null, pdf:null, pdfName:null, ...w }));
+
+/* ---- kho dữ liệu (localStorage an toàn, fallback bộ nhớ) ---- */
+let _mem = null;
+const store = {
+  get(){
+    if (_mem) return _mem;
+    try{ const v = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (Array.isArray(v)){ _mem = v; return v; } }catch{}
+    _mem = SEED.slice(); return _mem;
+  },
+  set(v){ _mem = v; try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(v)); }catch{} renderAll(); },
+};
+
+/* ---- cài đặt trang (ảnh giới thiệu) ---- */
+let _settings = null;
+const settings = {
+  get(){
+    if (_settings) return _settings;
+    try{ const v = JSON.parse(localStorage.getItem(SETTINGS_KEY)); if (v && typeof v === "object"){ _settings = v; return v; } }catch{}
+    _settings = { heroImage:null }; return _settings;
+  },
+  set(v){ _settings = v; try{ localStorage.setItem(SETTINGS_KEY, JSON.stringify(v)); }catch{} renderAll(); },
+};
+
+/* ---- tiện ích ---- */
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function readFileAsDataURL(file){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error("fail")); r.readAsDataURL(file); });
+}
+
+/* ---- render ảnh giới thiệu (hero) ---- */
+function renderHero(){
+  const img = settings.get().heroImage;
+  const el = document.getElementById("heroArt");
+  el.innerHTML = img
+    ? `<img src="${img}" alt="Ảnh giới thiệu" class="hero-art" style="object-fit:cover; border-radius:var(--radius); border:2px solid var(--paper-line); box-shadow:var(--shadow);">`
+    : `<div class="empty hero-art"><span class="ico">🖼️</span><small>Ảnh giới thiệu</small><span class="hint">Tải lên trong trang Quản trị</span></div>`;
+}
+
+/* ---- render trang công khai ---- */
+function renderPublic(){
+  const all = store.get();
+  document.getElementById("statCount").textContent = all.length;
+
+  const items = filterMode === "subject"
+    ? all.filter(w => w.tag === filterValue)
+    : all.filter(w => w.grade === filterValue);
+
+  document.getElementById("wsTitle").textContent = "Worksheet · " + filterValue;
+  document.getElementById("wsSub").textContent = filterMode === "subject"
+    ? "Đang xem môn " + filterValue + " ở tất cả các cấp lớp."
+    : "Đang xem bài tập của lớp " + filterValue + ".";
+
+  const grid = document.getElementById("wsGrid");
+  if (!items.length){
+    const what = filterMode === "subject" ? "môn <b>"+esc(filterValue)+"</b>" : "lớp <b>"+esc(filterValue)+"</b>";
+    grid.innerHTML = '<p style="color:var(--ink-soft); grid-column:1/-1;">Chưa có worksheet nào cho '+what+'. Vào mục Quản trị để thêm nhé.</p>';
+    return;
+  }
+  grid.innerHTML = items.map(w => `
+    <article class="ws-card">
+      ${w.image
+        ? `<img class="ws-thumb" src="${w.image}" alt="${esc(w.title)}">`
+        : `<div class="ws-thumb empty"><span class="ico">📄</span><small>Ảnh preview</small><span class="hint">Chưa có ảnh</span></div>`}
+      <div class="ws-body">
+        <span class="ws-tag">${esc(w.tag)}${filterMode === "subject" ? " · " + esc(w.grade) : ""}</span>
+        <h3>${esc(w.title)}</h3>
+        <div class="ws-foot">
+          <span class="free">Miễn phí</span>
+          ${w.pdf
+            ? `<a class="btn sm" href="${w.pdf}" download="${esc(w.pdfName||'worksheet.pdf')}">Tải PDF</a>`
+            : `<button class="btn sm" disabled title="Chưa có file">Tải PDF</button>`}
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+/* ---- render danh sách admin ---- */
+function renderAdmin(){
+  const items = store.get();
+  document.getElementById("admCount").textContent = items.length;
+  const list = document.getElementById("admList");
+  if (!items.length){ list.innerHTML = '<div class="empty-list">Chưa có worksheet nào.<br>Thêm cái đầu tiên ở bên trái 👈</div>'; return; }
+  const GRADES = ["Mầm non","Mẫu giáo","Lớp 1","Lớp 2","Lớp 3","Lớp 4","Lớp 5"];
+  list.innerHTML = GRADES.map(g => {
+    const rows = items.filter(w => w.grade === g);
+    if (!rows.length) return "";
+    return `<div class="adm-group"><h3 class="adm-group-title">${esc(g)} · ${rows.length}</h3>` +
+      rows.map(w => `
+        <div class="adm-item">
+          ${w.image ? `<img class="thumb" src="${w.image}" alt="">` : `<div class="thumb">📄</div>`}
+          <div class="meta">
+            <b>${esc(w.title)}</b>
+            <div class="badges"><span>${esc(w.tag)}</span></div>
+            <span>${w.pdfName ? "PDF: "+esc(w.pdfName) : "Chưa có PDF"}</span>
+          </div>
+          <button class="btn danger sm" data-del="${w.id}">Xoá</button>
+        </div>`).join("") + `</div>`;
+  }).join("");
+  list.querySelectorAll("[data-del]").forEach(btn =>
+    btn.addEventListener("click", () => store.set(store.get().filter(x => x.id !== btn.dataset.del))));
+}
+function renderAll(){ renderHero(); renderPublic(); renderAdmin(); }
+
+/* ---- lọc theo cấp lớp ---- */
+document.querySelectorAll(".grade-pill").forEach(pill => pill.addEventListener("click", () => {
+  document.querySelectorAll(".grade-pill").forEach(p => p.setAttribute("aria-pressed","false"));
+  pill.setAttribute("aria-pressed","true");
+  filterMode = "grade";
+  filterValue = pill.textContent.trim();
+  renderPublic();
+  document.getElementById("worksheet").scrollIntoView({ behavior:"smooth", block:"start" });
+}));
+
+/* ---- lọc theo môn học (tất cả các lớp) ---- */
+document.querySelectorAll(".cat[data-tag]").forEach(card => card.addEventListener("click", e => {
+  e.preventDefault();
+  document.querySelectorAll(".grade-pill").forEach(p => p.setAttribute("aria-pressed","false"));
+  filterMode = "subject";
+  filterValue = card.dataset.tag;
+  renderPublic();
+  document.getElementById("worksheet").scrollIntoView({ behavior:"smooth", block:"start" });
+}));
+
+/* ---- mở / đóng admin ---- */
+const overlay = document.getElementById("adminOverlay");
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+const pwInput = document.getElementById("pwInput");
+const loginErr = document.getElementById("loginErr");
+
+function openAdmin(){ overlay.classList.remove("hidden"); loginScreen.classList.remove("hidden"); dashboard.classList.add("hidden"); pwInput.value=""; loginErr.textContent=""; pwInput.focus(); }
+function closeAdmin(){ overlay.classList.add("hidden"); if (location.hash === "#admin") history.replaceState(null,"",location.pathname); }
+
+document.getElementById("adminLink").addEventListener("click", openAdmin);
+document.getElementById("backToSite1").addEventListener("click", closeAdmin);
+document.getElementById("backToSite2").addEventListener("click", closeAdmin);
+if (location.hash === "#admin") openAdmin();
+
+/* ---- đăng nhập (so sánh trực tiếp) ---- */
+function tryLogin(){
+  if (pwInput.value === ADMIN_PASSWORD){ loginScreen.classList.add("hidden"); dashboard.classList.remove("hidden"); renderAdmin(); }
+  else { loginErr.textContent = "Sai mật khẩu, thử lại nhé."; pwInput.value=""; pwInput.focus(); }
+}
+document.getElementById("loginBtn").addEventListener("click", tryLogin);
+pwInput.addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
+document.getElementById("logoutBtn").addEventListener("click", () => { dashboard.classList.add("hidden"); loginScreen.classList.remove("hidden"); pwInput.value=""; loginErr.textContent=""; });
+
+/* ---- chọn file ---- */
+let pendingImg = null, pendingPdf = null;
+document.getElementById("fImg").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  pendingImg = await readFileAsDataURL(f);
+  document.getElementById("imgLabel").innerHTML = '<span class="picked">✓ '+esc(f.name)+'</span>';
+  document.getElementById("imgPreviewEl").src = pendingImg;
+  document.getElementById("imgPreview").classList.remove("hidden");
+});
+document.getElementById("fPdf").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  pendingPdf = { name:f.name, data:await readFileAsDataURL(f) };
+  document.getElementById("pdfLabel").innerHTML = '<span class="picked">✓ '+esc(f.name)+'</span>';
+});
+
+/* ---- thêm worksheet ---- */
+document.getElementById("addBtn").addEventListener("click", () => {
+  const title = document.getElementById("fTitle").value.trim();
+  if (!title){ alert("Nhập tiêu đề trước nhé."); return; }
+  const items = store.get().slice();
+  items.unshift({
+    id: Date.now().toString(36),
+    title,
+    tag: document.getElementById("fTag").value,
+    grade: document.getElementById("fGrade").value,
+    image: pendingImg, pdf: pendingPdf ? pendingPdf.data : null, pdfName: pendingPdf ? pendingPdf.name : null,
+  });
+  store.set(items);
+  document.getElementById("fTitle").value = "";
+  document.getElementById("imgLabel").textContent = "Bấm để chọn ảnh";
+  document.getElementById("pdfLabel").textContent = "Bấm để chọn PDF";
+  document.getElementById("imgPreview").classList.add("hidden");
+  document.getElementById("fImg").value = ""; document.getElementById("fPdf").value = "";
+  pendingImg = null; pendingPdf = null;
+});
+
+/* ---- sao lưu / khôi phục / mặc định ---- */
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(store.get(), null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "be-hoc-vui-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try{ const d = JSON.parse(await f.text()); if (!Array.isArray(d)) throw 0; store.set(d); }
+  catch{ alert("File sao lưu không hợp lệ."); }
+});
+document.getElementById("resetBtn").addEventListener("click", () => { if (confirm("Đưa danh sách về mặc định?")) store.set(SEED.slice()); });
+
+/* ---- ảnh giới thiệu (admin) ---- */
+let pendingHero = null;
+const heroPreviewEl = document.getElementById("heroPreviewEl");
+const saveHeroBtn = document.getElementById("saveHeroBtn");
+function refreshHeroPanel(){
+  const img = settings.get().heroImage;
+  heroPreviewEl.src = img || "";
+  heroPreviewEl.style.display = img ? "block" : "none";
+}
+document.getElementById("fHero").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  pendingHero = await readFileAsDataURL(f);
+  document.getElementById("heroLabel").innerHTML = '<span class="picked">✓ '+esc(f.name)+'</span>';
+  heroPreviewEl.src = pendingHero; heroPreviewEl.style.display = "block";
+  saveHeroBtn.disabled = false;
+});
+saveHeroBtn.addEventListener("click", () => {
+  if (!pendingHero) return;
+  settings.set({ ...settings.get(), heroImage: pendingHero });
+  pendingHero = null; saveHeroBtn.disabled = true;
+  document.getElementById("heroLabel").textContent = "Bấm để chọn ảnh giới thiệu";
+  alert("Đã lưu ảnh giới thiệu.");
+});
+document.getElementById("removeHeroBtn").addEventListener("click", () => {
+  settings.set({ ...settings.get(), heroImage: null });
+  pendingHero = null; document.getElementById("fHero").value = "";
+  document.getElementById("heroLabel").textContent = "Bấm để chọn ảnh giới thiệu";
+  refreshHeroPanel();
+});
+
+/* ---- khởi động ---- */
+renderAll();
+refreshHeroPanel();
+</script>
+</body>
+</html>
